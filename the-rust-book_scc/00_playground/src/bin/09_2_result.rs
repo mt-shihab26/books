@@ -1,24 +1,23 @@
 use std::error;
 use std::fs::{self, File};
+use std::io::ErrorKind;
 use std::io::{Error, Read};
-// use std::io::ErrorKind;
 
 fn main() -> Result<(), Box<dyn error::Error>> {
     let path = "hello.txt";
 
-    //
-    // let hello = File::open(&path).expect(&format!("{path} should be included in this project"));
-    //
-    // let hello = match hello {
-    //     Ok(file) => file,
-    //     Err(error) => match error.kind() {
-    //         ErrorKind::NotFound => match File::create(&path) {
-    //             Ok(file) => file,
-    //             Err(error) => panic!("Problem creating the file: {error:?}"),
-    //         },
-    //         _ => panic!("Problem opening the file: {error:?}"),
-    //     },
-    // };
+    let hello = File::open(&path).expect(&format!("{path} should be included in this project"));
+
+    let hello = match hello {
+        Ok(file) => file,
+        Err(error) => match error.kind() {
+            ErrorKind::NotFound => match File::create(&path) {
+                Ok(file) => file,
+                Err(error) => panic!("Problem creating the file: {error:?}"),
+            },
+            _ => panic!("Problem opening the file: {error:?}"),
+        },
+    };
 
     let hello = File::open(&path)?;
 
