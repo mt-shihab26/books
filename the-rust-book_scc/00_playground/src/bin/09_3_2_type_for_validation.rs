@@ -1,6 +1,8 @@
 use rand;
 use std::{cmp::Ordering, io};
 
+use playground::guess::Guess;
+
 fn main() {
     println!("Guess the number!");
 
@@ -22,12 +24,9 @@ fn main() {
             Err(_) => continue,
         };
 
-        if guess < 1 || guess > 100 {
-            println!("The secret number will be between 1 and 100.");
-            continue;
-        }
+        let guess = Guess::new(guess);
 
-        match guess.cmp(&secret_number) {
+        match guess.value().cmp(&secret_number) {
             Ordering::Less => println!("Too small!"),
             Ordering::Greater => println!("Too big!"),
             Ordering::Equal => {
